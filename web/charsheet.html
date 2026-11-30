@@ -1,0 +1,19 @@
+<!doctype html><html><body style="margin:0;background:#9fb7d6">
+<canvas id="c" width="2400" height="2200"></canvas>
+<script type="module">
+import * as T from "./toon.js"; import * as C from "./castdefs.js";
+const g = document.getElementById("c").getContext("2d");
+const cell = (i, j, fn, w = 600, h = 1000) => { g.save(); g.translate(i * 480 - 60, j * 1080 + 40); g.scale(0.8, 0.8); g.translate((600 - w) / 2, 1000 - h); fn(new T.Pen(g)); g.restore(); };
+const L = -Math.PI * 2 / 3;
+cell(0, 0, (p) => T.bodyFrontX(p, C.ENG_LEAD, { expr: "stern", armL: "shrug", armR: "shrug", seed: 3, light: L }));
+cell(1, 0, (p) => T.bodyFrontX(p, C.ENG_2, { expr: "calm", armR: "chin", seed: 5, light: L }));
+cell(2, 0, (p) => T.bodyFrontX(p, C.SOLDIER, { expr: "neutral", armR: "point", seed: 7, light: L }));
+cell(3, 0, (p) => T.bodyFrontX(p, C.TOURIST_M, { expr: "smile", armR: "point", armL: "hip", seed: 9, light: L }));
+cell(4, 0, (p) => T.bodyFrontX(p, C.TOURIST_W, { expr: "smile", armL: "hang", armR: "hang", seed: 11, light: L }));
+cell(0, 1, (p) => T.bodySideX(p, C.SOLDIER, { mode: "drill", k: 0.5, expr: "strain", seed: 7, light: L }));
+cell(1, 1, (p) => T.bodySideX(p, C.ENG_LEAD, { mode: "walk", phase: 0.25, expr: "stubborn", seed: 3, light: L }));
+cell(2, 1, (p) => T.bodySideX(p, C.TOURIST_W, { mode: "walk", phase: 0.6, expr: "calm", seed: 11, light: L }));
+cell(3, 1, (p) => T.bodySideX(p, C.TOURIST_KID, { mode: "walk", phase: 0.3, expr: "grin", seed: 13, light: L }));
+cell(4, 1, (p) => T.bodyFrontX(p, C.TOURIST_KID, { expr: "grin", armR: "point", seed: 13, light: L }));
+window.done = true;
+</script></body></html>
