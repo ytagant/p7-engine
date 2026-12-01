@@ -175,16 +175,16 @@ shot("chain", 3518, 3903, (f) => {
 shot("wall", 3903, 4223, (f) => {
   const p = 0.52;
   const cam = camKeys([
-    { f: 3903, pos: [-8, 3.2, 6], look: [0, 1.6, -3.5], fov: 42 },
-    { f: 4223, pos: [-8, 3.1, 7], look: [0, 1.6, -3.5], fov: 41, ease: (t) => t },
-  ], f);
+    { f: 3903, pos: [-11.5, 3.6, 8], look: [-1.5, 1.7, -5.5], fov: 42 },
+    { f: 4223, pos: [-11.5, 3.5, 9], look: [-1.5, 1.7, -5.5], fov: 41, ease: (t) => t },
+  ], f); // LANDSCAPE: pulled back south-west from the portrait camera — west of the pub-corner sightline so the pub only edges the frame, far enough that the wave no longer fills the whole width; sightlines to the wave's start clear the west warehouse's south face
   const L = LP.day;
   const S = side(cam, L);
   const waveZ = lerp(-19, -3, easeIn(lin(3903, 4113, f))); // the wave tears south through the wall line
   const run = 4.5 * easeInOut(lin(3994, 4207, f)); // two residents flee across the street
   const actors = [
     S("res1", LONDON_M, -2.5 + run, -1, [1, 0], { mode: "walk", phase: walkPhase(run * 1.4), stride: 1.1, lean0: 0.3, expr: "nervous", blink: blinkAt(f, 3), seed: 3 }),
-    S("res2", LONDON_W, -3.2 + run * 0.9, -2.5, [1, 0], { mode: "walk", phase: walkPhase(run * 1.4 + 0.4), stride: 1.0, lean0: 0.3, expr: "nervous", blink: blinkAt(f, 5), seed: 5 }),
+    S("res2", LONDON_W, -3.2 + run * 0.9, -0.8, [1, 0], { mode: "walk", phase: walkPhase(run * 1.4 + 0.4), stride: 1.0, lean0: 0.3, expr: "nervous", blink: blinkAt(f, 5), seed: 5 }), // LANDSCAPE FIX: her old line (z -2.5) runs INSIDE the arrived wave's footprint (z -4.25..-1.75) — the portrait crop + card pull masked it, but in the wide frame she was half-swallowed by the wave's face; z -0.8 keeps her in front of the wave like res1
   ];
   const fx = [];
   if (ext(f, 4073, 4105)) fx.push({ id: "burst3", kind: "burst", pos: [0, 4.2, -8], size: 2.0, t: q((f - 4073) / 32, 0.1), col: "#a85a38" });
@@ -205,9 +205,9 @@ shot("newstreet", 4223, 4755, (f) => {
         { f: 4755, pos: [0, 2.1, 38.0], look: [0, 1.1, 29.0], fov: 45, ease: (t) => t },
       ], f)
     : camKeys([
-        { f: 4223, pos: [-9.3, 5.5, 13], look: [1.5, 1.5, -9], fov: 42 },
-        { f: 4431, pos: [-9.3, 5.4, 14], look: [1.5, 1.5, -9], fov: 41, ease: (t) => t },
-      ], f);
+        { f: 4223, pos: [-7.5, 5, -18], look: [0.5, 1.5, 0], fov: 42 },
+        { f: 4431, pos: [-7.5, 4.9, -17], look: [0.5, 1.5, 0], fov: 41, ease: (t) => t },
+      ], f); // LANDSCAPE: moved to the north-west — from the old west camera the pub's blank west wall filled the wide frame's right half and hid the wave; from here the wave runs down the street toward the houses
   const L = inside ? LP.cellar : LP.day;
   const actors = [];
   const fx = [];
@@ -252,9 +252,9 @@ shot("eleanor", 4755, 5010, (f) => {
 shot("wake", 5010, 5773, (f) => {
   const p = 0.66;
   const cam = camKeys([
-    { f: 5010, pos: [0, 2.1, 37.6], look: [0, 1.0, 29.3], fov: 44 },
-    { f: 5773, pos: [0, 2.0, 37.0], look: [0, 1.0, 29.3], fov: 43, ease: (t) => t },
-  ], f);
+    { f: 5010, pos: [0, 2.1, 36.0], look: [0, 1.0, 29.3], fov: 44 },
+    { f: 5773, pos: [0, 2.0, 35.5], look: [0, 1.0, 29.3], fov: 43, ease: (t) => t },
+  ], f); // LANDSCAPE: pushed ~1.6 m closer — in the wide frame the coffin (the beat's subject) shrank and the beer slab's top filled the foreground; at the room's threshold both read clearly
   const L = LP.cellar;
   const actors = [];
   if (f < 5311) {

@@ -5,7 +5,7 @@ import * as P from "./paint.js";
 import { groundAt, islandR } from "./geo.js";
 import { frameState, TOTAL } from "./story.js";
 
-const W = 1080, H = 1920, PX = W / 1080;
+const W = 1920, H = 1080, PX = W / 1080; // LANDSCAPE 1920x1080 (project-7 is a long YouTube video, not a Short) — PX scales ink width + DOF to the wider raster
 const NOINK = 1;
 const canvas = document.createElement("canvas");
 canvas.width = W; canvas.height = H;
@@ -452,7 +452,7 @@ const inkMat = new THREE.ShaderMaterial({
     c = mix(vec3(l), c, sat);
     c = c * gain + lift * (1.0 - clamp(c, 0.0, 1.0));
     c = shoulder(c);
-    vec2 q = (vUv - 0.5) * vec2(0.75, 1.0);
+    vec2 q = (vUv - 0.5) * vec2(1.0, 0.75); // landscape: axes swapped vs the portrait kit so corner falloff is unchanged
     c *= 1.0 - vign * smoothstep(0.25, 0.75, length(q));
     c = mix(c, vec3(1.0), flash);
     if (dbg > 0.5) c = vec3(ink, zc / 60.0, dot(nc, nc));
